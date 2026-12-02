@@ -4,7 +4,7 @@ Experimental OpenGL acceleration for AROS x86_64 ABIv1 under QEMU. The guest use
 
 [Download 0.1.0-exp1](https://github.com/tomaszstaniak/aros-virgl/releases/tag/v0.1.0-exp1) · [Build the guest libraries](docs/build-guest.md) · [Build and run QEMU](docs/build-host.md)
 
-Test packages 0.2.0 revision 7 for mainline x86_64 (nightlies from 2026-11-24) and for ABIv11 distributions: [v0.2.0-r7](https://github.com/tomaszstaniak/aros-virgl/releases/tag/v0.2.0-r7). They replace the 0.1.0 layout described below; each archive has its own README.
+Test packages 0.2.0: [v0.2.0-r8](https://github.com/tomaszstaniak/aros-virgl/releases/tag/v0.2.0-r8) for mainline x86_64 (nightlies from 2026-12-01), [v0.2.0-r7](https://github.com/tomaszstaniak/aros-virgl/releases/tag/v0.2.0-r7) for mainline nightlies from 2026-11-24 to 2026-11-30 and for ABIv11 distributions. They replace the 0.1.0 layout described below; each archive has its own README.
 
 ## Requirements
 
