@@ -1,4 +1,4 @@
-VirGL for AROS mainline x86_64, test package 0.2.0 revision 7
+VirGL for AROS mainline x86_64, test package 0.2.0 revision 8
 =============================================================
 
 A test package, not a finished release. For checking how AROS behaves on a
@@ -14,11 +14,11 @@ What it does
 
 Requirements
 ------------
-Guest: AROS mainline x86_64 (ABIv1), a nightly of 2026-11-24 or later. Built
-on master 21200a1a (the source of nightly 2026-11-24) and tested on that
-nightly. It does not work on an older system: the Task structure changed on
-that day, and 0.2.0-test5 is the package for systems before it. Three system
-libraries are replaced, so a much newer system may not match.
+Guest: AROS mainline x86_64 (ABIv1), a nightly of 2026-12-01 or later. Built
+on master d62cf1f6 (the source of nightly 2026-12-01) and tested on that
+nightly. Three system libraries are replaced by builds of that revision, so
+a much newer system may not match. For nightlies from 2026-11-24 to
+2026-11-30 use revision 7; for older systems 0.2.0-test5.
 
 Host: QEMU with virglrenderer and an OpenGL display (gtk,gl=on or
 sdl,gl=on), a working host OpenGL driver, KVM. The guest needs exactly this
@@ -51,9 +51,9 @@ Installation
 ------------
 1. Copy this drawer to the AROS disk, open a Shell and CD into it.
 2. Execute Install
-   The replaced files are first copied to SYS:VirGL-rollback-0.2.0-r7.
+   The replaced files are first copied to SYS:VirGL-rollback-0.2.0-r8.
    The originals stay there after Rollback, so the package can be installed
-   and removed repeatedly. Installing over 0.2.0-test1, test2 or test6 is fine:
+   and removed repeatedly. Installing over 0.2.0-test1, test2, test6 or revision 7 is fine:
    Install takes over the system files saved by the earlier package.
 3. Add the line from grub-entry.txt to boot/grub/grub.cfg. The driver has
    to be loaded by the boot loader; it does not work from Devs/Monitors.
@@ -154,6 +154,13 @@ Changes since 0.2.0-test1
   released on the host.
 - The driver waits much longer for a slow host (before: one second), says
   so in ENV:VirGL-Status, and recovers when the host answers late.
+
+Changes in 0.2.0 revision 8
+---------------------------
+The same features as revision 7, built on the source of nightly 2026-12-01.
+The OpenGL libraries now include what mainline changed since 2026-11-24,
+among it new window colour buffers cleared to black. Install takes over an
+installed revision 7.
 
 Changes in 0.2.0 revision 7
 ---------------------------
