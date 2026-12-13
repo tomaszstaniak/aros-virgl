@@ -1,4 +1,4 @@
-VirGL for AROS mainline x86_64, test package 0.2.0 revision 8
+VirGL for AROS mainline x86_64, test package 0.2.0 revision 9
 =============================================================
 
 A test package, not a finished release. For checking how AROS behaves on a
@@ -51,10 +51,11 @@ Installation
 ------------
 1. Copy this drawer to the AROS disk, open a Shell and CD into it.
 2. Execute Install
-   The replaced files are first copied to SYS:VirGL-rollback-0.2.0-r8.
+   The replaced files are first copied to SYS:VirGL-rollback-0.2.0-r9.
    The originals stay there after Rollback, so the package can be installed
-   and removed repeatedly. Installing over 0.2.0-test1, test2, test6 or revision 7 is fine:
-   Install takes over the system files saved by the earlier package.
+   and removed repeatedly. Installing over 0.2.0-test1, test2, test6,
+   revision 7 or revision 8 is fine: Install takes over the system files
+   saved by the earlier package.
 3. Add the line from grub-entry.txt to boot/grub/grub.cfg. The driver has
    to be loaded by the boot loader; it does not work from Devs/Monitors.
 4. Shut down, start QEMU with the VirtIO-GPU adapter, pick the entry with
@@ -97,6 +98,16 @@ to the debug output when a program closes OpenGL (the serial log when the
 system boots with debug=serial on the GRUB line): lines that begin with
 [virgl-stats] (commands, submits, uploads, downloads, frame
 readback and copy). Please add them to a report about speed.
+
+The driver also keeps counters that diagnostic programs can read from
+the system's telemetry (the "VirGL client counters" object): OpenGL
+contexts and host resources that are alive now, commands, submits,
+kilobytes uploaded and downloaded, frames presented, waits of more than
+3 seconds for the host, commands given up on, late answers, contexts the
+host refused, programs that got the software renderer, and what was
+released after programs ended. They count from the start of the driver
+and are never reset; nothing is written to disk. GPUInfo shows them in
+its VirGL section.
 
 When reporting, please send the output of
 
@@ -155,6 +166,13 @@ Changes since 0.2.0-test1
 - The driver waits much longer for a slow host (before: one second), says
   so in ENV:VirGL-Status, and recovers when the host answers late.
 
+Changes in 0.2.0 revision 9
+---------------------------
+virgl.hidd 26.10 keeps the counters described under Checks, for
+diagnostic programs such as GPUInfo. No other file changed: the
+remaining files are those of revision 8, built on the source of nightly
+2026-12-01. Install takes over an installed revision 8.
+
 Changes in 0.2.0 revision 8
 ---------------------------
 The same features as revision 7, built on the source of nightly 2026-12-01.
@@ -184,7 +202,8 @@ Changes in 0.2.0-test5
 
 Source
 ------
-github.com/tomaszstaniak/AROS, branch virgl-mainline-20261124 (commit cb5ae70c).
+github.com/tomaszstaniak/AROS, branch virgl-mainline-20261213 (commit e3000cd5),
+on master d62cf1f6.
 Display driver base and gl.library drawable additions by John Knipper;
 VirGL client, Mesa glue and tests continue github.com/tomaszstaniak/aros-virgl.
 AROS parts are under the AROS Public License, Mesa under its own licences
