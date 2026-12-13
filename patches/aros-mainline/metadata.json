@@ -1,0 +1,24 @@
+{
+  "id": "aros-virgl-mainline",
+  "status": "local",
+  "base": {
+    "repository": "https://github.com/tomaszstaniak/AROS.git",
+    "branch": "virgl-mainline-20261201",
+    "commit": "5bbb8af61",
+    "note": "source of the 0.2.0 revision 8 mainline package, on AROS master d62cf1f6 (nightly 2026-12-01)"
+  },
+  "patches": {
+    "0001-virgl.hidd-the-client-s-counters-as-a-telemetry-obje.patch": "4f4b6a0feb950e591fb847c41219a2795ca88af4c2ad15efba2edd660790ff68"
+  },
+  "work_branch": "virgl-telemetry-20261213 (local, not pushed)",
+  "target": "AROS x86_64 ABIv1, GCC 10.5, Mesa 26.2.7",
+  "purpose": "VirGL client counters as a read-only telemetry object, read by GPUInfo",
+  "verification": {
+    "build": "make hidd-virgl-prototype on 5bbb8af61 + this patch, GCC 10.5, no warnings in workbench/hidds/virgl (2026-12-13)",
+    "runtime": "pool v1-3, nightly 20261208 with VirGL 0.2.0-r8, test driver loaded from the start drawer: counters present after the first GL program, absent before; live contexts/resources return to 0; Released contexts/resources/KB equal ENV:VirGL-Released after glstress noclean (1/68/18432); render test passes on virgl",
+    "overhead": "glcheck 60 frames in a Shell process: 0.2.0-r8 driver 13-15 ms per frame (5 runs), counters driver 12-15 ms (3 runs); no difference beyond run-to-run spread",
+    "not_exercised": "host waits, host stops, late replies and software fallbacks (no slow or refusing host was produced)",
+    "evidence": "private: aros-gpuinfo workspace docs/evidence/2026-12-13-v1-3-virgl"
+  },
+  "result": "virgl.hidd 26.10"
+}
