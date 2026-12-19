@@ -1,5 +1,5 @@
-VirGL for AROS mainline x86_64, test package 0.2.0 revision 9
-=============================================================
+VirGL for AROS mainline x86_64, test package 0.2.0 revision 10
+==============================================================
 
 A test package, not a finished release. For checking how AROS behaves on a
 VirtIO-GPU adapter with VirGL inside a QEMU/KVM virtual machine. It does
@@ -17,7 +17,8 @@ Requirements
 Guest: AROS mainline x86_64 (ABIv1), a nightly of 2026-12-01 or later. Built
 on master d62cf1f6 (the source of nightly 2026-12-01) and tested on that
 nightly. Three system libraries are replaced by builds of that revision, so
-a much newer system may not match. For nightlies from 2026-11-24 to
+a much newer system may not match; revision 10 was also checked on
+nightly 2026-12-14. For nightlies from 2026-11-24 to
 2026-11-30 use revision 7; for older systems 0.2.0-test5.
 
 Host: QEMU with virglrenderer and an OpenGL display (gtk,gl=on or
@@ -34,7 +35,8 @@ Files
 -----
 Libs/gallium.library            replaces the system file
 Libs/gl.library                 replaces the system file
-Libs/mesa3dgl26-2.library       replaces the system file
+Libs/mesa3dgl26-2.library       replaces or adds the file; Install makes it
+                                the system's OpenGL (ENVARC:SYS/GL.default)
 Devs/Drivers/gallium.hidd       replaces the system file
 Devs/Drivers/virgl.hidd         new
 Devs/Drivers/virtiogfx.hidd     new
@@ -51,10 +53,10 @@ Installation
 ------------
 1. Copy this drawer to the AROS disk, open a Shell and CD into it.
 2. Execute Install
-   The replaced files are first copied to SYS:VirGL-rollback-0.2.0-r9.
+   The replaced files are first copied to SYS:VirGL-rollback-0.2.0-r10.
    The originals stay there after Rollback, so the package can be installed
    and removed repeatedly. Installing over 0.2.0-test1, test2, test6,
-   revision 7 or revision 8 is fine: Install takes over the system files
+   revision 7, 8 or 9 is fine: Install takes over the system files
    saved by the earlier package.
 3. Add the line from grub-entry.txt to boot/grub/grub.cfg. The driver has
    to be loaded by the boot loader; it does not work from Devs/Monitors.
@@ -121,7 +123,8 @@ Removal
 -------
     Execute Rollback
 
-restores the saved files and removes the two new drivers. Remove the
+restores the saved files and the previous ENVARC:SYS/GL.default, and
+removes the two new drivers. Remove the
 virtiogfx.hidd line from grub.cfg as well: an entry that names a missing
 module does not boot.
 
@@ -165,6 +168,17 @@ Changes since 0.2.0-test1
   released on the host.
 - The driver waits much longer for a slow host (before: one second), says
   so in ENV:VirGL-Status, and recovers when the host answers late.
+
+Changes in 0.2.0 revision 10
+----------------------------
+Install now sets ENVARC:SYS/GL.default to mesa3dgl26-2, the OpenGL
+library of this package, and Rollback restores the previous setting.
+Nightlies that ship Mesa 26.3 (mesa3dgl26-3.library, for example
+2026-12-14) name their own library there, so with revision 9 OpenGL
+programs kept the software renderer and "Tools/virglglprobe virgl" failed
+with "unexpected renderer". The program files are those of revision 9.
+If revision 9 is installed on such a nightly, Install takes it over and
+fixes the setting.
 
 Changes in 0.2.0 revision 9
 ---------------------------

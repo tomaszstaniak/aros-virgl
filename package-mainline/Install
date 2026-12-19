@@ -9,85 +9,102 @@ Assign VirGLPkg: REMOVE
 Quit 20
 EndIf
 If EXISTS SYS:VirGL-rollback-0.2.0-test1/INSTALLED
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9
-MakeDir SYS:VirGL-rollback-0.2.0-r9
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
 EndIf
-Copy SYS:VirGL-rollback-0.2.0-test1/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r9 CLONE QUIET
+Copy SYS:VirGL-rollback-0.2.0-test1/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r10 CLONE QUIET
 Delete SYS:VirGL-rollback-0.2.0-test1/INSTALLED QUIET
 Echo "Replacing 0.2.0-test1; its saved system files are kept for Rollback."
 EndIf
 If EXISTS SYS:VirGL-rollback-0.2.0-test2/INSTALLED
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9
-MakeDir SYS:VirGL-rollback-0.2.0-r9
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
 EndIf
-Copy SYS:VirGL-rollback-0.2.0-test2/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r9 CLONE QUIET
+Copy SYS:VirGL-rollback-0.2.0-test2/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r10 CLONE QUIET
 Delete SYS:VirGL-rollback-0.2.0-test2/INSTALLED QUIET
 Echo "Replacing 0.2.0-test2; its saved system files are kept for Rollback."
 EndIf
 If EXISTS SYS:VirGL-rollback-0.2.0-test6/INSTALLED
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9
-MakeDir SYS:VirGL-rollback-0.2.0-r9
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
 EndIf
-Copy SYS:VirGL-rollback-0.2.0-test6/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r9 CLONE QUIET
+Copy SYS:VirGL-rollback-0.2.0-test6/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r10 CLONE QUIET
 Delete SYS:VirGL-rollback-0.2.0-test6/INSTALLED QUIET
 Echo "Replacing 0.2.0-test6; its saved system files are kept for Rollback."
 EndIf
 If EXISTS SYS:VirGL-rollback-0.2.0-r7/INSTALLED
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9
-MakeDir SYS:VirGL-rollback-0.2.0-r9
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
 EndIf
-Copy SYS:VirGL-rollback-0.2.0-r7/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r9 CLONE QUIET
+Copy SYS:VirGL-rollback-0.2.0-r7/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r10 CLONE QUIET
 Delete SYS:VirGL-rollback-0.2.0-r7/INSTALLED QUIET
 Echo "Replacing 0.2.0-r7; its saved system files are kept for Rollback."
 EndIf
 If EXISTS SYS:VirGL-rollback-0.2.0-r8/INSTALLED
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9
-MakeDir SYS:VirGL-rollback-0.2.0-r9
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
 EndIf
-Copy SYS:VirGL-rollback-0.2.0-r8/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r9 CLONE QUIET
+Copy SYS:VirGL-rollback-0.2.0-r8/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r10 CLONE QUIET
 Delete SYS:VirGL-rollback-0.2.0-r8/INSTALLED QUIET
 Echo "Replacing 0.2.0-r8; its saved system files are kept for Rollback."
 EndIf
 If EXISTS SYS:VirGL-rollback-0.2.0-r9/INSTALLED
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
+EndIf
+Copy SYS:VirGL-rollback-0.2.0-r9/~(INSTALLED) SYS:VirGL-rollback-0.2.0-r10 CLONE QUIET
+Delete SYS:VirGL-rollback-0.2.0-r9/INSTALLED QUIET
+Echo "Replacing 0.2.0-r9; its saved system files are kept for Rollback."
+EndIf
+If EXISTS SYS:VirGL-rollback-0.2.0-r10/INSTALLED
 Echo "Already installed. Run Rollback first to install again."
 Assign VirGLPkg: REMOVE
 Quit 20
 EndIf
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9/BACKUP_COMPLETE
-If NOT EXISTS SYS:VirGL-rollback-0.2.0-r9
-MakeDir SYS:VirGL-rollback-0.2.0-r9
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10/BACKUP_COMPLETE
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10
+MakeDir SYS:VirGL-rollback-0.2.0-r10
 EndIf
 If EXISTS SYS:Libs/gallium.library
-Copy SYS:Libs/gallium.library SYS:VirGL-rollback-0.2.0-r9/gallium.library CLONE
+Copy SYS:Libs/gallium.library SYS:VirGL-rollback-0.2.0-r10/gallium.library CLONE
 Else
-Echo absent >SYS:VirGL-rollback-0.2.0-r9/gallium.library.absent
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/gallium.library.absent
 EndIf
 If EXISTS SYS:Libs/gl.library
-Copy SYS:Libs/gl.library SYS:VirGL-rollback-0.2.0-r9/gl.library CLONE
+Copy SYS:Libs/gl.library SYS:VirGL-rollback-0.2.0-r10/gl.library CLONE
 Else
-Echo absent >SYS:VirGL-rollback-0.2.0-r9/gl.library.absent
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/gl.library.absent
 EndIf
 If EXISTS SYS:Libs/mesa3dgl26-2.library
-Copy SYS:Libs/mesa3dgl26-2.library SYS:VirGL-rollback-0.2.0-r9/mesa3dgl26-2.library CLONE
+Copy SYS:Libs/mesa3dgl26-2.library SYS:VirGL-rollback-0.2.0-r10/mesa3dgl26-2.library CLONE
 Else
-Echo absent >SYS:VirGL-rollback-0.2.0-r9/mesa3dgl26-2.library.absent
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/mesa3dgl26-2.library.absent
 EndIf
 If EXISTS SYS:Devs/Drivers/gallium.hidd
-Copy SYS:Devs/Drivers/gallium.hidd SYS:VirGL-rollback-0.2.0-r9/gallium.hidd CLONE
+Copy SYS:Devs/Drivers/gallium.hidd SYS:VirGL-rollback-0.2.0-r10/gallium.hidd CLONE
 Else
-Echo absent >SYS:VirGL-rollback-0.2.0-r9/gallium.hidd.absent
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/gallium.hidd.absent
 EndIf
 If EXISTS SYS:Devs/Drivers/virgl.hidd
-Copy SYS:Devs/Drivers/virgl.hidd SYS:VirGL-rollback-0.2.0-r9/virgl.hidd CLONE
+Copy SYS:Devs/Drivers/virgl.hidd SYS:VirGL-rollback-0.2.0-r10/virgl.hidd CLONE
 Else
-Echo absent >SYS:VirGL-rollback-0.2.0-r9/virgl.hidd.absent
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/virgl.hidd.absent
 EndIf
 If EXISTS SYS:Devs/Drivers/virtiogfx.hidd
-Copy SYS:Devs/Drivers/virtiogfx.hidd SYS:VirGL-rollback-0.2.0-r9/virtiogfx.hidd CLONE
+Copy SYS:Devs/Drivers/virtiogfx.hidd SYS:VirGL-rollback-0.2.0-r10/virtiogfx.hidd CLONE
 Else
-Echo absent >SYS:VirGL-rollback-0.2.0-r9/virtiogfx.hidd.absent
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/virtiogfx.hidd.absent
 EndIf
-Echo complete >SYS:VirGL-rollback-0.2.0-r9/BACKUP_COMPLETE
+Echo complete >SYS:VirGL-rollback-0.2.0-r10/BACKUP_COMPLETE
+EndIf
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10/GL.default
+If NOT EXISTS SYS:VirGL-rollback-0.2.0-r10/GL.default.absent
+If EXISTS ENVARC:SYS/GL.default
+Copy ENVARC:SYS/GL.default SYS:VirGL-rollback-0.2.0-r10/GL.default CLONE
+Else
+Echo absent >SYS:VirGL-rollback-0.2.0-r10/GL.default.absent
+EndIf
+EndIf
 EndIf
 Copy VirGLPkg:Libs/gallium.library SYS:Libs/gallium.library CLONE
 Copy VirGLPkg:Libs/gl.library SYS:Libs/gl.library CLONE
@@ -95,6 +112,11 @@ Copy VirGLPkg:Libs/mesa3dgl26-2.library SYS:Libs/mesa3dgl26-2.library CLONE
 Copy VirGLPkg:Devs/Drivers/gallium.hidd SYS:Devs/Drivers/gallium.hidd CLONE
 Copy VirGLPkg:Devs/Drivers/virgl.hidd SYS:Devs/Drivers/virgl.hidd CLONE
 Copy VirGLPkg:Devs/Drivers/virtiogfx.hidd SYS:Devs/Drivers/virtiogfx.hidd CLONE
-Echo installed >SYS:VirGL-rollback-0.2.0-r9/INSTALLED
+If NOT EXISTS ENVARC:SYS
+MakeDir ENVARC:SYS
+EndIf
+Echo mesa3dgl26-2 >ENVARC:SYS/GL.default
+Copy ENVARC:SYS/GL.default ENV:SYS/GL.default CLONE QUIET
+Echo installed >SYS:VirGL-rollback-0.2.0-r10/INSTALLED
 Assign VirGLPkg: REMOVE
 Echo "Files installed. Add the GRUB line from grub-entry.txt if it is not there yet, then cold reboot."
