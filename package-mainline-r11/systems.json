@@ -1,0 +1,32 @@
+[
+ {
+  "name": "nightly 2026-12-26",
+  "files": {
+   "gallium.library": {
+    "size": 36624,
+    "crc32": "255a277b",
+    "sha256": "c3f9442bc660f1d3405228336eaa569071dc2187342547333693d363f2f293cf"
+   },
+   "gl.library": {
+    "size": 11504,
+    "crc32": "db6a3de8",
+    "sha256": "585037967da5bf114b20642dba295d9d55978f396eeba969463626c9910adfb5"
+   },
+   "gallium.hidd": {
+    "size": 15728,
+    "crc32": "6ecc58e9",
+    "sha256": "f57e29b3510a7b5c8ce9d55bbccc154abeba59d1949aa245a3dd6828eda7e4f4"
+   },
+   "softpipe.hidd": {
+    "size": 11693440,
+    "crc32": "58a8fa25",
+    "sha256": "e20c741e6d2d08c3df904f256acc353680a652dd231986d3f92cd6153708f409"
+   },
+   "mesa3dgl26-3.library": {
+    "size": 26324816,
+    "crc32": "ebc2f870",
+    "sha256": "b84afb6d1e0ae553045e572c52e0adee417d76ce34ee6e419be5f366619d0b94"
+   }
+  }
+ }
+]

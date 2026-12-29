@@ -1,0 +1,20 @@
+{
+  "id": "aros-virgl-mainline-r11",
+  "status": "local",
+  "base": {
+    "repository": "https://github.com/aros-development-team/AROS.git",
+    "branch": "master",
+    "commit": "a40bd45b7bdf456720b6ae4686b9223fd65d262a"
+  },
+  "patches": {
+    "0001-virtiogfx-virgl-VirtIO-GPU-display-and-VirGL-client-.patch": "4e599948397f57a8bc8a8606297ee4548c63de6fd6275bd9f6d6387bd992b81d"
+  },
+  "source_revision": "161854a17398e09828791627bf867486756a2181",
+  "target": "AROS x86_64 ABIv1 non-SMP, GCC 10.5, Mesa 26.3.0",
+  "purpose": "virtiogfx.hidd 45.2 and virgl.hidd 26.11 of package 0.2.0 revision 11. virgl.hidd contains the Mesa VirGL driver core; the system's gallium and OpenGL modules are not changed.",
+  "verification": {
+    "build": "make hidd-virgl kernel-hidd-virtiogfx test-virgl-gl test-virgl-timing",
+    "runtime": "QEMU TCG, nightly 20261226: VirGL, plain VGA and VirtIO-GPU without 3D"
+  },
+  "next_action": "Owner decides about publishing revision 11."
+}
