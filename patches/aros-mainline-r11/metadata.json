@@ -16,5 +16,5 @@
     "build": "make hidd-virgl kernel-hidd-virtiogfx test-virgl-gl test-virgl-timing",
     "runtime": "QEMU TCG, nightly 20261226: VirGL, plain VGA and VirtIO-GPU without 3D"
   },
-  "next_action": "Owner decides about publishing revision 11."
+  "next_action": "Rebuild when mainline raises GALLIUM_INTERFACE_VERSION (AROS PR #2965)."
 }
